@@ -1,0 +1,24 @@
+id: firewall_enabled
+version: 1
+category: network
+severity: medium
+platforms: [windows, macos, linux]
+title:
+  es: Cortafuegos activo
+  en: Firewall enabled
+why:
+  es: El cortafuegos bloquea conexiones no deseadas desde otras máquinas de la red, sobre todo en wifi públicas.
+  en: A firewall blocks unwanted connections from other machines on the network, especially on public Wi-Fi.
+how_to_fix:
+  windows:
+    es: Activa el Firewall de Windows Defender para todos los perfiles en Seguridad de Windows > Firewall y protección de red.
+    en: Turn on Windows Defender Firewall for every profile in Windows Security > Firewall & network protection.
+  macos:
+    es: Activa el cortafuegos en Ajustes del Sistema > Red > Firewall.
+    en: Turn on the firewall in System Settings > Network > Firewall.
+  linux:
+    es: Activa un cortafuegos, por ejemplo con "sudo ufw enable" en Ubuntu o firewalld en Fedora.
+    en: Turn on a firewall, for example with "sudo ufw enable" on Ubuntu or firewalld on Fedora.
+sources:
+  - title: EFF Surveillance Self-Defense
+    url: https://ssd.eff.org/

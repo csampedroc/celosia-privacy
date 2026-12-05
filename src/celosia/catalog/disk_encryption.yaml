@@ -1,0 +1,24 @@
+id: disk_encryption
+version: 1
+category: encryption
+severity: high
+platforms: [windows, macos, linux]
+title:
+  es: Cifrado del disco
+  en: Disk encryption
+why:
+  es: Si pierdes el equipo o te lo roban, cualquiera puede leer tus archivos si el disco no está cifrado.
+  en: If your computer is lost or stolen, anyone can read your files unless the disk is encrypted.
+how_to_fix:
+  windows:
+    es: Activa BitLocker en Configuración > Privacidad y seguridad > Cifrado del dispositivo.
+    en: Turn on BitLocker in Settings > Privacy & security > Device encryption.
+  macos:
+    es: Activa FileVault en Ajustes del Sistema > Privacidad y seguridad.
+    en: Turn on FileVault in System Settings > Privacy & Security.
+  linux:
+    es: El cifrado LUKS se configura al instalar el sistema; consulta la guía de tu distribución.
+    en: LUKS encryption is set up at install time; see your distribution's guide.
+sources:
+  - title: EFF Surveillance Self-Defense
+    url: https://ssd.eff.org/

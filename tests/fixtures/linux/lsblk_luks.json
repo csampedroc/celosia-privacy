@@ -1,0 +1,15 @@
+{
+   "blockdevices": [
+      {"name":"nvme0n1", "type":"disk", "mountpoint":null,
+         "children": [
+            {"name":"nvme0n1p1", "type":"part", "mountpoint":"/boot/efi"},
+            {"name":"nvme0n1p2", "type":"part", "mountpoint":"/boot"},
+            {"name":"nvme0n1p3", "type":"part", "mountpoint":null,
+               "children": [
+                  {"name":"luks-3f1c", "type":"crypt", "mountpoint":"/"}
+               ]
+            }
+         ]
+      }
+   ]
+}

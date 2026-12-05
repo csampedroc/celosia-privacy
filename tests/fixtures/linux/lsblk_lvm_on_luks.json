@@ -1,0 +1,19 @@
+{
+   "blockdevices": [
+      {"name":"sda", "type":"disk", "mountpoint":null,
+         "children": [
+            {"name":"sda1", "type":"part", "mountpoint":"/boot"},
+            {"name":"sda2", "type":"part", "mountpoint":null,
+               "children": [
+                  {"name":"sda2_crypt", "type":"crypt", "mountpoint":null,
+                     "children": [
+                        {"name":"vgubuntu-root", "type":"lvm", "mountpoint":"/"},
+                        {"name":"vgubuntu-swap_1", "type":"lvm", "mountpoint":"[SWAP]"}
+                     ]
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}

@@ -1,0 +1,10 @@
+{
+   "blockdevices": [
+      {"name":"sda", "type":"disk", "mountpoint":null,
+         "children": [
+            {"name":"sda1", "type":"part", "mountpoint":"/"},
+            {"name":"sda15", "type":"part", "mountpoint":"/boot/efi"}
+         ]
+      }
+   ]
+}

@@ -1,0 +1,5 @@
+Get-BitLockerVolume : Access is denied. (Exception from HRESULT: 0x80070005 (E_ACCESSDENIED))
+At line:1 char:1
++ Get-BitLockerVolume -MountPoint $env:SystemDrive | Select-Object Moun ...
+    + CategoryInfo          : PermissionDenied: (:) [Get-BitLockerVolume], UnauthorizedAccessException
+    + FullyQualifiedErrorId : System.UnauthorizedAccessException,Get-BitLockerVolume

@@ -1,0 +1,24 @@
+id: screen_lock
+version: 1
+category: local_machine
+severity: medium
+platforms: [windows, macos, linux]
+title:
+  es: Bloqueo automático de pantalla
+  en: Automatic screen lock
+why:
+  es: Si te alejas del equipo sin bloquearlo, cualquiera que pase puede usarlo con tu sesión abierta.
+  en: If you walk away without locking your computer, anyone nearby can use it with your session open.
+how_to_fix:
+  windows:
+    es: En Configuración > Cuentas > Opciones de inicio de sesión, pide iniciar sesión al volver y usa un tiempo de inactividad de 15 minutos o menos.
+    en: In Settings > Accounts > Sign-in options, require sign-in when you return and use an idle time of 15 minutes or less.
+  macos:
+    es: En Ajustes del Sistema > Pantalla de bloqueo, pide la contraseña enseguida y apaga la pantalla tras 15 minutos o menos.
+    en: In System Settings > Lock Screen, require the password immediately and turn the display off after 15 minutes or less.
+  linux:
+    es: En los ajustes de privacidad o de pantalla de tu escritorio, activa el bloqueo automático con 15 minutos o menos de inactividad.
+    en: In your desktop's privacy or screen settings, turn on automatic lock after 15 minutes or less of inactivity.
+sources:
+  - title: EFF Surveillance Self-Defense
+    url: https://ssd.eff.org/

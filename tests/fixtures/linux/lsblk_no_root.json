@@ -1,0 +1,5 @@
+{
+   "blockdevices": [
+      {"name":"loop0", "type":"loop", "mountpoint":"/snap/core22/1380"}
+   ]
+}
