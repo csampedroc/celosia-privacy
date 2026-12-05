@@ -4,7 +4,7 @@ import pytest
 
 from celosia import proc
 from celosia.collectors import linux
-from celosia.models import Status
+from celosia.models import Reason, Status
 from tests.conftest import FIXTURES, FakeCommands, Response, fixture_text, ok
 
 LSBLK = "lsblk -J -o NAME,TYPE,MOUNTPOINT"
@@ -148,4 +148,4 @@ def test_other_desktops_are_unsupported(monkeypatch: pytest.MonkeyPatch) -> None
 
     finding = linux.screen_lock()
 
-    assert (finding.status, finding.reason) == (Status.UNKNOWN, "unsupported desktop")
+    assert (finding.status, finding.reason) == (Status.UNKNOWN, Reason.UNSUPPORTED_DESKTOP)

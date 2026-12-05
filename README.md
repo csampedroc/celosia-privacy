@@ -11,7 +11,7 @@ Celosia checks your computer's privacy settings, explains what each one means in
 Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/<owner>/celosia-privacy.git
+git clone https://github.com/csampedroc/celosia-privacy.git
 cd celosia-privacy
 uv run celosia scan
 ```

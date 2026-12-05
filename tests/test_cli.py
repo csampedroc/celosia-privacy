@@ -4,7 +4,7 @@ import pytest
 from typer.testing import CliRunner
 
 from celosia import __version__, cli, i18n
-from celosia.models import CheckResult, Lang, ScanReport, Status
+from celosia.models import CheckResult, Lang, Reason, ScanReport, Status
 
 runner = CliRunner()
 
@@ -98,8 +98,19 @@ def test_table_uses_the_requested_language(
     assert outcome.stdout.rstrip().endswith(summary)
 
 
-def test_failed_check_shows_how_to_fix_and_unknown_shows_reason(
-    monkeypatch: pytest.MonkeyPatch,
+@pytest.mark.parametrize(
+    ("lang", "fix", "reason"),
+    [
+        (
+            "es",
+            "Cómo corregirlo: El cifrado LUKS",
+            "Motivo: Celosia todavía no sabe revisar este escritorio",
+        ),
+        ("en", "How to fix: LUKS encryption", "Reason: Celosia cannot check this desktop yet"),
+    ],
+)
+def test_failed_check_shows_how_to_fix_and_unknown_shows_translated_reason(
+    monkeypatch: pytest.MonkeyPatch, lang: str, fix: str, reason: str
 ) -> None:
     monkeypatch.setattr(
         cli,
@@ -112,18 +123,20 @@ def test_failed_check_shows_how_to_fix_and_unknown_shows_reason(
                 check_id="screen_lock",
                 status=Status.UNKNOWN,
                 platform="linux",
-                needs_admin=True,
-                reason="[bold]unsupported desktop[/bold]",
+                reason=Reason.UNSUPPORTED_DESKTOP,
                 duration_ms=1,
             ),
         ],
     )
 
-    outcome = runner.invoke(cli.app, ["scan", "--lang", "en"], env={"COLUMNS": "300"})
+    outcome = runner.invoke(cli.app, ["scan", "--lang", lang], env={"COLUMNS": "300"})
 
-    assert "How to fix: LUKS encryption" in outcome.stdout
-    assert "Administrator rights are needed" in outcome.stdout
-    assert "Reason: [bold]unsupported desktop[/bold]" in outcome.stdout
+    assert fix in outcome.stdout
+    assert reason in outcome.stdout
+
+
+def test_every_reason_is_translated() -> None:
+    assert all(set(i18n.REASONS[reason]) == set(Lang) for reason in Reason)
 
 
 def test_version() -> None:

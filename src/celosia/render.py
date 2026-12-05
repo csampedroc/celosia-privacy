@@ -2,7 +2,7 @@ from rich.console import Console, Group
 from rich.table import Table
 from rich.text import Text
 
-from celosia.i18n import message
+from celosia.i18n import REASONS, message
 from celosia.models import CheckDefinition, CheckResult, Lang, Platform, ScanReport, Status
 
 SYMBOLS = {
@@ -19,10 +19,9 @@ def _details(result: CheckResult, definition: CheckDefinition, lang: Lang) -> Gr
         fix = definition.how_to_fix.get(Platform(result.platform))
         if fix:
             lines.append(Text(f"{message('how_to_fix', lang)}: {fix.get(lang)}", style="bold"))
-    elif result.status is Status.UNKNOWN:
-        if result.needs_admin:
-            lines.append(Text(message("needs_admin", lang), style="yellow"))
-        lines.append(Text(f"{message('reason', lang)}: {result.reason}", style="dim"))
+    elif result.status is Status.UNKNOWN and result.reason:
+        reason = REASONS[result.reason][lang]
+        lines.append(Text(f"{message('reason', lang)}: {reason}", style="yellow"))
     elif result.status is Status.NOT_APPLICABLE:
         lines.append(Text(message("not_applicable", lang), style="dim"))
     return Group(*lines)

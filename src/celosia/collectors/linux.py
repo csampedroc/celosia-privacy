@@ -6,7 +6,7 @@ from typing import Any
 
 from celosia import proc
 from celosia.collectors import Collector, judge_lock_delay
-from celosia.models import Finding, Status
+from celosia.models import Finding, Reason, Status
 
 FIREWALL_UNITS = ("ufw", "firewalld", "nftables")
 UFW_CONFIG = Path("/etc/ufw/ufw.conf")
@@ -30,10 +30,10 @@ def disk_encryption() -> Finding:
     try:
         devices = json.loads(output.stdout)["blockdevices"]
     except (json.JSONDecodeError, KeyError, TypeError):
-        return Finding(status=Status.UNKNOWN, reason="unexpected lsblk output")
+        return Finding(status=Status.UNKNOWN, reason=Reason.UNEXPECTED_OUTPUT)
     lineage = _root_lineage(devices, ())
     if not lineage:
-        return Finding(status=Status.UNKNOWN, reason="root filesystem is not on a block device")
+        return Finding(status=Status.UNKNOWN, reason=Reason.ROOT_NOT_ON_BLOCK_DEVICE)
     evidence = {"root_device_chain": " > ".join(lineage)}
     status = Status.PASS if "crypt" in lineage else Status.FAIL
     return Finding(status=status, evidence=evidence)
@@ -51,7 +51,7 @@ def _ufw_enabled_in_config() -> bool:
 def firewall_enabled() -> Finding:
     states = proc.run(["systemctl", "is-active", *FIREWALL_UNITS]).stdout.split()
     if len(states) != len(FIREWALL_UNITS):
-        return Finding(status=Status.UNKNOWN, reason="unexpected systemctl output")
+        return Finding(status=Status.UNKNOWN, reason=Reason.UNEXPECTED_OUTPUT)
     evidence = dict(zip(FIREWALL_UNITS, states, strict=True))
     if evidence["ufw"] == "active" and not _ufw_enabled_in_config():
         evidence["ufw"] = "active (disabled in ufw.conf)"
@@ -71,9 +71,7 @@ def _gnome_screen_lock() -> Finding:
     if enabled == "false":
         return Finding(status=Status.FAIL, evidence=evidence)
     if enabled != "true" or not idle.isdigit() or not delay.isdigit():
-        return Finding(
-            status=Status.UNKNOWN, reason="unexpected gsettings output", evidence=evidence
-        )
+        return Finding(status=Status.UNKNOWN, reason=Reason.UNEXPECTED_OUTPUT, evidence=evidence)
     never_idle = int(idle) == 0
     return judge_lock_delay(None if never_idle else int(idle) + int(delay), evidence)
 
@@ -104,7 +102,7 @@ def screen_lock() -> Finding:
         return _kde_screen_lock()
     return Finding(
         status=Status.UNKNOWN,
-        reason="unsupported desktop",
+        reason=Reason.UNSUPPORTED_DESKTOP,
         evidence={"desktop": ":".join(desktops)},
     )
 
