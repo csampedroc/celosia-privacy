@@ -52,11 +52,14 @@ A check that needs administrator rights is reported as `unknown` with `needs_adm
 
 ## Roadmap
 
-1. Proof of concept (this CLI)
-2. Graphical interface
-3. Local LLM + RAG to explain results
-4. Reversible fixes
-5. Verifiable binaries
+- [x] Proof of concept: CLI with three checks
+- [ ] Local AI explanations: local LLM + RAG over privacy guides, with cited sources
+- [ ] Browser checks (Firefox and Chrome)
+- [ ] Graphical interface
+- [ ] Reversible fixes
+- [ ] Verifiable binaries
+
+AI comes before the graphical interface because it carries the most technical risk, and the interface will use the same engine.
 
 ## Contributing and license
 
