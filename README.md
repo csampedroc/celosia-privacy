@@ -65,6 +65,8 @@ AI comes before the graphical interface because it carries the most technical ri
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Licensed under the [MIT License](LICENSE).
 
+The guides in `src/celosia/corpus/eff/` are not MIT: they come from the Electronic Frontier Foundation's [Surveillance Self-Defense](https://ssd.eff.org/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were converted from HTML to Markdown, and each file records its source URL.
+
 ## Resumen en español
 
-Celosia revisa la configuración de privacidad de tu equipo (Windows, macOS y Linux), te la explica en lenguaje sencillo y te dice cómo corregir lo que falla. Es una prueba de concepto para #cryptograFREE 2027: funciona en local, solo lee la configuración, no envía telemetría y es open source (MIT). Para probarla, ejecuta `uv run celosia scan --lang es`.
+Celosia revisa la configuración de privacidad de tu equipo (Windows, macOS y Linux), te la explica en lenguaje sencillo y te dice cómo corregir lo que falla. Es una prueba de concepto para #cryptograFREE 2027: funciona en local, solo lee la configuración, no envía telemetría y es open source (MIT). Para probarla, ejecuta `uv run celosia scan --lang es`. Las guías de `src/celosia/corpus/eff/` son de la Electronic Frontier Foundation (Surveillance Self-Defense), con licencia CC BY 4.0, convertidas de HTML a Markdown.

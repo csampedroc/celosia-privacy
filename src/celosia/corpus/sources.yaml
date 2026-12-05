@@ -1,0 +1,22 @@
+license: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+attribution: Electronic Frontier Foundation (EFF), Surveillance Self-Defense. Converted from HTML to Markdown.
+pages:
+  - id: what-should-i-know-about-encryption
+    en: https://ssd.eff.org/module/what-should-i-know-about-encryption
+    es: https://ssd.eff.org/es/module/%C2%BFqu%C3%A9-es-el-cifrado
+  - id: how-to-encrypt-your-computer
+    en: https://ssd.eff.org/module/how-encrypt-your-windows-device
+    es: https://ssd.eff.org/es/module/c%C3%B3mo-cifrar-tus-dispositivos-de-windows
+  - id: keeping-your-data-safe
+    en: https://ssd.eff.org/module/keeping-your-data-safe
+    es: https://ssd.eff.org/es/module/manteniendo-sus-datos-seguros
+  - id: seven-steps-to-digital-security
+    en: https://ssd.eff.org/module/seven-steps-digital-security
+    es: https://ssd.eff.org/es/module/siete-pasos-para-la-seguridad-digital
+  - id: your-security-plan
+    en: https://ssd.eff.org/module/your-security-plan
+    es: https://ssd.eff.org/es/module/evaluando-tus-riesgos
+  - id: creating-strong-passwords
+    en: https://ssd.eff.org/module/creating-strong-passwords
+    es: https://ssd.eff.org/es/module/creando-contrase%C3%B1as-seguras

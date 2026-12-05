@@ -49,6 +49,7 @@ ignore = ["PLR2004"]
 "src/celosia/proc.py" = ["TID251", "S603"]
 "src/celosia/collectors/windows.py" = ["PLC0415"]
 "src/celosia/models.py" = ["S105"]
+"scripts/build_corpus.py" = ["TID251", "S310"]
 "tests/**" = ["S101", "TID251", "PLR0913"]
 
 [tool.mypy]
