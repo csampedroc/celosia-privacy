@@ -41,6 +41,18 @@ class Status(StrEnum):
     NOT_APPLICABLE = "not_applicable"
 
 
+class Reason(StrEnum):
+    COMMAND_NOT_FOUND = "command_not_found"
+    COMMAND_TIMED_OUT = "command_timed_out"
+    NEEDS_ADMIN = "needs_admin"
+    COLLECTOR_ERROR = "collector_error"
+    UNEXPECTED_OUTPUT = "unexpected_output"
+    NO_STATE_REPORTED = "no_state_reported"
+    ROOT_NOT_ON_BLOCK_DEVICE = "root_not_on_block_device"
+    UNSUPPORTED_DESKTOP = "unsupported_desktop"
+    NO_LOCK_SETTING_FOUND = "no_lock_setting_found"
+
+
 def clip(text: str) -> str:
     """Strip control characters and truncate untrusted system text."""
     printable = "".join(" " if unicodedata.category(ch).startswith("C") else ch for ch in text)
@@ -52,7 +64,6 @@ def _clip_values(evidence: dict[str, str]) -> dict[str, str]:
 
 
 Evidence = Annotated[dict[str, str], AfterValidator(_clip_values)]
-ClippedText = Annotated[str, AfterValidator(clip)]
 
 
 class Localized(BaseModel):
@@ -62,7 +73,7 @@ class Localized(BaseModel):
     en: str = Field(min_length=1)
 
     def get(self, lang: Lang) -> str:
-        return self.es if lang is Lang.ES else self.en
+        return self.es if lang == Lang.ES else self.en
 
 
 class Source(BaseModel):
@@ -98,7 +109,7 @@ class Finding(BaseModel):
 
     status: Status
     needs_admin: bool = False
-    reason: ClippedText | None = None
+    reason: Reason | None = None
     evidence: Evidence = Field(default_factory=dict)
 
 
@@ -107,7 +118,7 @@ class CheckResult(BaseModel):
     status: Status
     platform: str
     needs_admin: bool = False
-    reason: ClippedText | None = None
+    reason: Reason | None = None
     evidence: Evidence = Field(default_factory=dict)
     duration_ms: int = Field(ge=0)
 
