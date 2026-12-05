@@ -3,7 +3,7 @@
 import time
 from collections.abc import Iterable
 
-from celosia.models import CheckDefinition, CheckResult, Finding, Platform, Status
+from celosia.models import CheckDefinition, CheckResult, Finding, Platform, Reason, Status
 from celosia.proc import CommandNotFoundError, CommandTimeoutError
 from celosia.registry import find_collector
 
@@ -15,13 +15,21 @@ def _collect(definition: CheckDefinition, platform: Platform | None) -> Finding:
     try:
         return collector()
     except CommandNotFoundError as exc:
-        return Finding(status=Status.UNKNOWN, reason=f"command not found: {exc}")
+        return Finding(
+            status=Status.UNKNOWN, reason=Reason.COMMAND_NOT_FOUND, evidence={"command": str(exc)}
+        )
     except CommandTimeoutError as exc:
-        return Finding(status=Status.UNKNOWN, reason=f"command timed out: {exc}")
+        return Finding(
+            status=Status.UNKNOWN, reason=Reason.COMMAND_TIMED_OUT, evidence={"command": str(exc)}
+        )
     except PermissionError:
-        return Finding(status=Status.UNKNOWN, needs_admin=True, reason="permission denied")
+        return Finding(status=Status.UNKNOWN, needs_admin=True, reason=Reason.NEEDS_ADMIN)
     except Exception as exc:
-        return Finding(status=Status.UNKNOWN, reason=f"collector error: {type(exc).__name__}")
+        return Finding(
+            status=Status.UNKNOWN,
+            reason=Reason.COLLECTOR_ERROR,
+            evidence={"error": type(exc).__name__},
+        )
 
 
 def run_check(definition: CheckDefinition, platform: Platform | None) -> CheckResult:

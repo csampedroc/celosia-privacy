@@ -2,7 +2,7 @@ import re
 
 from celosia import proc
 from celosia.collectors import Collector, judge_lock_delay
-from celosia.models import Finding, Status
+from celosia.models import Finding, Reason, Status
 
 SOCKETFILTERFW = "/usr/libexec/ApplicationFirewall/socketfilterfw"
 
@@ -14,7 +14,7 @@ def disk_encryption() -> Finding:
         return Finding(status=Status.PASS, evidence=evidence)
     if text.startswith("FileVault is Off"):
         return Finding(status=Status.FAIL, evidence=evidence)
-    return Finding(status=Status.UNKNOWN, reason="unexpected fdesetup output", evidence=evidence)
+    return Finding(status=Status.UNKNOWN, reason=Reason.UNEXPECTED_OUTPUT, evidence=evidence)
 
 
 def firewall_enabled() -> Finding:
@@ -22,9 +22,7 @@ def firewall_enabled() -> Finding:
     evidence = {"socketfilterfw": text}
     state = re.search(r"State = (\d)", text)
     if state is None:
-        return Finding(
-            status=Status.UNKNOWN, reason="unexpected socketfilterfw output", evidence=evidence
-        )
+        return Finding(status=Status.UNKNOWN, reason=Reason.UNEXPECTED_OUTPUT, evidence=evidence)
     return Finding(status=Status.PASS if int(state[1]) > 0 else Status.FAIL, evidence=evidence)
 
 
@@ -54,9 +52,7 @@ def screen_lock() -> Finding:
         return Finding(status=Status.FAIL, evidence=evidence)
     delay = _lock_delay_seconds(text)
     if delay is None:
-        return Finding(
-            status=Status.UNKNOWN, reason="unexpected sysadminctl output", evidence=evidence
-        )
+        return Finding(status=Status.UNKNOWN, reason=Reason.UNEXPECTED_OUTPUT, evidence=evidence)
     idle_sources = {
         "screensaver_idle_s": _screensaver_idle_seconds(),
         "display_sleep_s": _display_sleep_seconds(),

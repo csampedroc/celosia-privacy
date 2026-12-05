@@ -5,7 +5,7 @@ import sys
 
 from celosia import proc
 from celosia.collectors import MAX_SECONDS_UNTIL_LOCK, Collector
-from celosia.models import Finding, Status
+from celosia.models import Finding, Reason, Status
 
 POWERSHELL_TIMEOUT_S = 15.0
 BITLOCKER_SCRIPT = (
@@ -64,12 +64,10 @@ def disk_encryption() -> Finding:
         protection = volume["ProtectionStatus"]
     except (json.JSONDecodeError, KeyError, TypeError):
         if not is_admin():
-            return Finding(
-                status=Status.UNKNOWN, needs_admin=True, reason="BitLocker status needs admin"
-            )
+            return Finding(status=Status.UNKNOWN, needs_admin=True, reason=Reason.NEEDS_ADMIN)
         return Finding(
             status=Status.UNKNOWN,
-            reason="Get-BitLockerVolume returned no data",
+            reason=Reason.NO_STATE_REPORTED,
             evidence={"stderr": output.stderr},
         )
     evidence = {"protection": str(protection), "volume_status": str(volume.get("VolumeStatus"))}
@@ -77,7 +75,7 @@ def disk_encryption() -> Finding:
         return Finding(status=Status.PASS, evidence=evidence)
     if protection in PROTECTION_OFF:
         return Finding(status=Status.FAIL, evidence=evidence)
-    return Finding(status=Status.UNKNOWN, reason="BitLocker protection unknown", evidence=evidence)
+    return Finding(status=Status.UNKNOWN, reason=Reason.NO_STATE_REPORTED, evidence=evidence)
 
 
 def _firewall_profile_enabled(profile_key: str) -> RegistryValue:
@@ -90,7 +88,7 @@ def _firewall_profile_enabled(profile_key: str) -> RegistryValue:
 def firewall_enabled() -> Finding:
     states = {name: _firewall_profile_enabled(key) for name, key in FIREWALL_PROFILES.items()}
     if None in states.values():
-        return Finding(status=Status.UNKNOWN, reason="firewall profile state not found")
+        return Finding(status=Status.UNKNOWN, reason=Reason.NO_STATE_REPORTED)
     evidence = {name: "on" if value == 1 else "off" for name, value in states.items()}
     status = Status.PASS if "off" not in evidence.values() else Status.FAIL
     return Finding(status=status, evidence=evidence)
@@ -124,7 +122,7 @@ def screen_lock() -> Finding:
         return Finding(status=Status.PASS, evidence=saver)
     return Finding(
         status=Status.UNKNOWN,
-        reason="no locking screen saver or inactivity policy found",
+        reason=Reason.NO_LOCK_SETTING_FOUND,
         evidence=saver,
     )
 
