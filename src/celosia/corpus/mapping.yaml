@@ -1,0 +1,23 @@
+disk_encryption:
+  - page: how-to-encrypt-your-computer
+    section: What Full-Disk Encryption Does
+  - page: how-to-encrypt-your-computer
+    section: Should You Store Your Recovery Key Locally or Online?
+  - page: how-to-encrypt-your-computer
+    section: How to Encrypt Your Windows Computer
+  - page: how-to-encrypt-your-computer
+    section: How to Encrypt Your Mac Computer
+  - page: how-to-encrypt-your-computer
+    section: How to Encrypt Your Linux Computer
+  - page: keeping-your-data-safe
+    section: Encrypt Your Data
+  - page: what-should-i-know-about-encryption
+    section: Encrypting Data At Rest
+firewall_enabled:
+  - page: keeping-your-data-safe
+    section: When Setting up a Secure Computer, What Steps Can You Take to Make it Secure?
+screen_lock:
+  - page: what-should-i-know-about-encryption
+    section: Encrypting Data At Rest
+  - page: keeping-your-data-safe
+    section: Encrypt Your Data
