@@ -1,0 +1,241 @@
+cases:
+- check_id: disk_encryption
+  status: fail
+  reason: null
+  platform: windows
+  lang: es
+  expected:
+  - celosia-catalog/es/disk_encryption
+  - eff/es/how-to-encrypt-your-computer#como-cifrar-tu-computadora-con-windows
+- check_id: disk_encryption
+  status: fail
+  reason: null
+  platform: windows
+  lang: en
+  expected:
+  - celosia-catalog/en/disk_encryption
+  - eff/en/how-to-encrypt-your-computer#how-to-encrypt-your-windows-computer
+- check_id: disk_encryption
+  status: fail
+  reason: null
+  platform: macos
+  lang: es
+  expected:
+  - celosia-catalog/es/disk_encryption
+  - eff/es/how-to-encrypt-your-computer#como-cifrar-tu-mac
+- check_id: disk_encryption
+  status: fail
+  reason: null
+  platform: macos
+  lang: en
+  expected:
+  - celosia-catalog/en/disk_encryption
+  - eff/en/how-to-encrypt-your-computer#how-to-encrypt-your-mac-computer
+- check_id: disk_encryption
+  status: fail
+  reason: null
+  platform: linux
+  lang: es
+  expected:
+  - celosia-catalog/es/disk_encryption
+  - eff/es/how-to-encrypt-your-computer#como-cifrar-su-ordenador-linux
+- check_id: disk_encryption
+  status: fail
+  reason: null
+  platform: linux
+  lang: en
+  expected:
+  - celosia-catalog/en/disk_encryption
+  - eff/en/how-to-encrypt-your-computer#how-to-encrypt-your-linux-computer
+- check_id: firewall_enabled
+  status: fail
+  reason: null
+  platform: windows
+  lang: es
+  expected:
+  - celosia-catalog/es/firewall_enabled
+  - eff/es/keeping-your-data-safe#cuando-se-configura-un-ordenador-seguro-que-pasos-hay-que-dar-para-hacerlo-seguro
+- check_id: firewall_enabled
+  status: fail
+  reason: null
+  platform: windows
+  lang: en
+  expected:
+  - celosia-catalog/en/firewall_enabled
+  - eff/en/keeping-your-data-safe#when-setting-up-a-secure-computer-what-steps-can-you-take-to-make-it-secure
+- check_id: firewall_enabled
+  status: fail
+  reason: null
+  platform: macos
+  lang: es
+  expected:
+  - celosia-catalog/es/firewall_enabled
+  - eff/es/keeping-your-data-safe#cuando-se-configura-un-ordenador-seguro-que-pasos-hay-que-dar-para-hacerlo-seguro
+- check_id: firewall_enabled
+  status: fail
+  reason: null
+  platform: macos
+  lang: en
+  expected:
+  - celosia-catalog/en/firewall_enabled
+  - eff/en/keeping-your-data-safe#when-setting-up-a-secure-computer-what-steps-can-you-take-to-make-it-secure
+- check_id: firewall_enabled
+  status: fail
+  reason: null
+  platform: linux
+  lang: es
+  expected:
+  - celosia-catalog/es/firewall_enabled
+  - eff/es/keeping-your-data-safe#cuando-se-configura-un-ordenador-seguro-que-pasos-hay-que-dar-para-hacerlo-seguro
+- check_id: firewall_enabled
+  status: fail
+  reason: null
+  platform: linux
+  lang: en
+  expected:
+  - celosia-catalog/en/firewall_enabled
+  - eff/en/keeping-your-data-safe#when-setting-up-a-secure-computer-what-steps-can-you-take-to-make-it-secure
+- check_id: screen_lock
+  status: fail
+  reason: null
+  platform: windows
+  lang: es
+  expected:
+  - celosia-catalog/es/screen_lock
+  - eff/es/what-should-i-know-about-encryption#cifrar-datos-en-reposo
+- check_id: screen_lock
+  status: fail
+  reason: null
+  platform: windows
+  lang: en
+  expected:
+  - celosia-catalog/en/screen_lock
+  - eff/en/what-should-i-know-about-encryption#encrypting-data-at-rest
+- check_id: screen_lock
+  status: fail
+  reason: null
+  platform: macos
+  lang: es
+  expected:
+  - celosia-catalog/es/screen_lock
+  - eff/es/what-should-i-know-about-encryption#cifrar-datos-en-reposo
+- check_id: screen_lock
+  status: fail
+  reason: null
+  platform: macos
+  lang: en
+  expected:
+  - celosia-catalog/en/screen_lock
+  - eff/en/what-should-i-know-about-encryption#encrypting-data-at-rest
+- check_id: screen_lock
+  status: fail
+  reason: null
+  platform: linux
+  lang: es
+  expected:
+  - celosia-catalog/es/screen_lock
+  - eff/es/what-should-i-know-about-encryption#cifrar-datos-en-reposo
+- check_id: screen_lock
+  status: fail
+  reason: null
+  platform: linux
+  lang: en
+  expected:
+  - celosia-catalog/en/screen_lock
+  - eff/en/what-should-i-know-about-encryption#encrypting-data-at-rest
+- check_id: disk_encryption
+  status: unknown
+  reason: needs_admin
+  platform: windows
+  lang: es
+  expected:
+  - celosia-catalog/es/disk_encryption
+  - eff/es/how-to-encrypt-your-computer#como-cifrar-tu-computadora-con-windows
+- check_id: disk_encryption
+  status: unknown
+  reason: needs_admin
+  platform: windows
+  lang: en
+  expected:
+  - celosia-catalog/en/disk_encryption
+  - eff/en/how-to-encrypt-your-computer#how-to-encrypt-your-windows-computer
+- check_id: disk_encryption
+  status: unknown
+  reason: root_not_on_block_device
+  platform: linux
+  lang: es
+  expected:
+  - celosia-catalog/es/disk_encryption
+  - eff/es/how-to-encrypt-your-computer#como-cifrar-su-ordenador-linux
+- check_id: disk_encryption
+  status: unknown
+  reason: root_not_on_block_device
+  platform: linux
+  lang: en
+  expected:
+  - celosia-catalog/en/disk_encryption
+  - eff/en/how-to-encrypt-your-computer#how-to-encrypt-your-linux-computer
+- check_id: firewall_enabled
+  status: unknown
+  reason: command_not_found
+  platform: linux
+  lang: es
+  expected:
+  - celosia-catalog/es/firewall_enabled
+  - eff/es/keeping-your-data-safe#cuando-se-configura-un-ordenador-seguro-que-pasos-hay-que-dar-para-hacerlo-seguro
+- check_id: firewall_enabled
+  status: unknown
+  reason: command_not_found
+  platform: linux
+  lang: en
+  expected:
+  - celosia-catalog/en/firewall_enabled
+  - eff/en/keeping-your-data-safe#when-setting-up-a-secure-computer-what-steps-can-you-take-to-make-it-secure
+- check_id: firewall_enabled
+  status: unknown
+  reason: unexpected_output
+  platform: macos
+  lang: es
+  expected:
+  - celosia-catalog/es/firewall_enabled
+  - eff/es/keeping-your-data-safe#cuando-se-configura-un-ordenador-seguro-que-pasos-hay-que-dar-para-hacerlo-seguro
+- check_id: firewall_enabled
+  status: unknown
+  reason: unexpected_output
+  platform: macos
+  lang: en
+  expected:
+  - celosia-catalog/en/firewall_enabled
+  - eff/en/keeping-your-data-safe#when-setting-up-a-secure-computer-what-steps-can-you-take-to-make-it-secure
+- check_id: screen_lock
+  status: unknown
+  reason: unsupported_desktop
+  platform: linux
+  lang: es
+  expected:
+  - celosia-catalog/es/screen_lock
+  - eff/es/what-should-i-know-about-encryption#cifrar-datos-en-reposo
+- check_id: screen_lock
+  status: unknown
+  reason: unsupported_desktop
+  platform: linux
+  lang: en
+  expected:
+  - celosia-catalog/en/screen_lock
+  - eff/en/what-should-i-know-about-encryption#encrypting-data-at-rest
+- check_id: screen_lock
+  status: unknown
+  reason: no_lock_setting_found
+  platform: windows
+  lang: es
+  expected:
+  - celosia-catalog/es/screen_lock
+  - eff/es/what-should-i-know-about-encryption#cifrar-datos-en-reposo
+- check_id: screen_lock
+  status: unknown
+  reason: no_lock_setting_found
+  platform: windows
+  lang: en
+  expected:
+  - celosia-catalog/en/screen_lock
+  - eff/en/what-should-i-know-about-encryption#encrypting-data-at-rest
