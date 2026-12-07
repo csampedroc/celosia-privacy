@@ -14,6 +14,56 @@ MESSAGES: dict[str, dict[Lang, str]] = {
         Lang.ES: "{ok} de {total} bien, {review} por revisar",
         Lang.EN: "{ok} of {total} OK, {review} to review",
     },
+    "ai_extra_missing": {
+        Lang.ES: 'Faltan las funciones de IA. Instálalas con: pip install "celosia[ai]"',
+        Lang.EN: 'AI features are not installed. Install them with: pip install "celosia[ai]"',
+    },
+    "yes_no": {Lang.ES: "s/N", Lang.EN: "y/N"},
+    "model": {Lang.ES: "Modelo", Lang.EN: "Model"},
+    "license": {Lang.ES: "Licencia", Lang.EN: "License"},
+    "size": {Lang.ES: "Tamaño", Lang.EN: "Size"},
+    "state": {Lang.ES: "Estado", Lang.EN: "State"},
+    "state_installed": {Lang.ES: "Instalado", Lang.EN: "Installed"},
+    "state_incomplete": {Lang.ES: "Incompleto", Lang.EN: "Incomplete"},
+    "state_missing": {Lang.ES: "No descargado", Lang.EN: "Not downloaded"},
+    "folder": {Lang.ES: "Carpeta", Lang.EN: "Folder"},
+    "already_installed": {
+        Lang.ES: "Los modelos ya están descargados y verificados.",
+        Lang.EN: "The models are already downloaded and verified.",
+    },
+    "download_question": {
+        Lang.ES: "Es la única descarga que hace Celosia. ¿Descargar {size} en {folder}?",
+        Lang.EN: "This is the only download Celosia ever makes. Download {size} to {folder}?",
+    },
+    "download_cancelled": {Lang.ES: "Descarga cancelada.", Lang.EN: "Download cancelled."},
+    "not_enough_space": {
+        Lang.ES: "No hay espacio suficiente: hacen falta {size} libres.",
+        Lang.EN: "Not enough disk space: {size} must be free.",
+    },
+    "download_failed": {
+        Lang.ES: "No se pudo descargar {model}: {error}",
+        Lang.EN: "Could not download {model}: {error}",
+    },
+    "download_hash_mismatch": {
+        Lang.ES: "el archivo no coincide con su huella SHA-256 fijada y se borró.",
+        Lang.EN: "the file does not match its pinned SHA-256 and was deleted.",
+    },
+    "download_too_large": {
+        Lang.ES: "el archivo supera el tamaño fijado y se borró.",
+        Lang.EN: "the file is larger than its pinned size and was deleted.",
+    },
+    "download_network": {
+        Lang.ES: "falló la conexión. Vuelve a intentarlo más tarde.",
+        Lang.EN: "the connection failed. Try again later.",
+    },
+    "download_write": {
+        Lang.ES: "no se pudo guardar el archivo. Revisa el espacio y los permisos de la carpeta.",
+        Lang.EN: "the file could not be saved. Check free space and folder permissions.",
+    },
+    "download_verified": {
+        Lang.ES: "{model}: descargado y verificado (SHA-256).",
+        Lang.EN: "{model}: downloaded and verified (SHA-256).",
+    },
 }
 
 

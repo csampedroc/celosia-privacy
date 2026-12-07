@@ -9,6 +9,7 @@ from rich.console import Console
 
 from celosia import __version__
 from celosia.catalog import load_catalog
+from celosia.cli_models import models_app
 from celosia.i18n import detect_lang
 from celosia.models import CheckResult, Lang, ScanReport, Status
 from celosia.platform import current_platform, os_name, os_version
@@ -24,6 +25,7 @@ class ExitCode(IntEnum):
 
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
+app.add_typer(models_app, name="models")
 
 
 def exit_code_for(results: list[CheckResult]) -> ExitCode:

@@ -24,6 +24,17 @@ uv run celosia scan
 | `uv run celosia scan --only disk_encryption` | Run one check (repeatable) |
 | `uv run celosia --version` | Show the version |
 
+### Local AI models (in progress)
+
+Plain-language explanations from a local AI are being built. Their models download once, and only when you ask:
+
+| Command | What it does |
+|---------|--------------|
+| `uv run --extra ai celosia models pull` | Shows each model, its license, size and folder, asks before downloading about 3.1 GB, and keeps a file only if its SHA-256 matches the pinned value |
+| `uv run --extra ai celosia models status` | Shows which models are installed |
+
+`models pull` is the only command that uses the network. `scan` never does.
+
 ### Checks
 
 | Id | Question |
