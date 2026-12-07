@@ -13,12 +13,16 @@ dependencies = [
     "typer>=0.15",
 ]
 
+[project.optional-dependencies]
+ai = ["platformdirs>=4.3"]
+
 [project.scripts]
 celosia = "celosia.cli:main"
 
 [dependency-groups]
 dev = [
     "mypy>=1.13",
+    "platformdirs>=4.3",
     "pytest>=8.3",
     "pytest-cov>=6.0",
     "ruff>=0.8",
@@ -47,7 +51,9 @@ ignore = ["PLR2004"]
 
 [tool.ruff.lint.per-file-ignores]
 "src/celosia/proc.py" = ["TID251", "S603"]
+"src/celosia/ai/download.py" = ["TID251", "S310"]
 "src/celosia/collectors/windows.py" = ["PLC0415"]
+"src/celosia/cli_models.py" = ["PLC0415"]
 "src/celosia/models.py" = ["S105"]
 "scripts/build_corpus.py" = ["TID251", "S310"]
 "tests/**" = ["S101", "TID251", "PLR0913"]
