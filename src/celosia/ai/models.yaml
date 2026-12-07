@@ -1,0 +1,25 @@
+models:
+  - id: qwen3-4b-instruct-2507
+    role: llm
+    license: apache-2.0
+    url: https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+    sha256: 3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597
+    size: 2497281120
+    selected: true
+    score: null
+  - id: phi-4-mini-instruct
+    role: llm
+    license: mit
+    url: https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/resolve/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct-Q4_K_M.gguf
+    sha256: 88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a
+    size: 2491874272
+    selected: false
+    score: null
+  - id: qwen3-embedding-0.6b
+    role: embedding
+    license: apache-2.0
+    url: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/370f27d7550e0def9b39c1f16d3fbaa13aa67728/Qwen3-Embedding-0.6B-Q8_0.gguf
+    sha256: 06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439
+    size: 639150592
+    selected: true
+    score: null
